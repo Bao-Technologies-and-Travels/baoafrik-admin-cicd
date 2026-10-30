@@ -233,8 +233,11 @@ EOF
                             npm install
                         fi
 
+                        # Admin shares the main backend's database and schema. The main
+                        # backend owns every Prisma migration; this app only generates its
+                        # own Prisma 7 client. Never run migrate/sign/verify here: it would
+                        # fight the main backend over the single Prisma 8 marker.
                         npx prisma generate
-                        npx prisma migrate deploy
 
                         npm run build
 
