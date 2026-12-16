@@ -233,12 +233,27 @@ EOF
                             npm install
                         fi
 
-                        # Admin shares the main backend's database and schema. The main
-                        # backend owns every Prisma migration; this app only generates its
-                        # own Prisma 7 client. Never run migrate/sign/verify here: it would
-                        # fight the main backend over the single Prisma 8 marker.
-                        npx prisma generate
+                        # Prisma 8 preflight
+                        if [ ! -f prisma.config.ts ]; then
+                            echo "ERROR: prisma.config.ts not found - this app is not on Prisma 8 yet."
+                            exit 1
+                        fi
+                        if ! grep -q "^DATABASE_URL=" .env; then
+                            echo "ERROR: DATABASE_URL is missing from .env"
+                            exit 1
+                        fi
 
+                        # Prisma 8: emit contract.json / contract.d.ts (offline, required before build)
+                        npx prisma contract emit
+
+                        # Side-by-side migration only: keep the legacy Prisma 7 client generated
+                        if grep -q "@prisma/prisma7" package.json; then
+                            npx prisma7 generate
+                        fi
+
+                        # Admin shares the main backend's database and schema. The main
+                        # backend owns every Prisma migration; never run migrate/sign/verify
+                        # here: it would fight the main backend over the single Prisma 8 marker.
                         npm run build
 
                         pm2 reload ${APP_NAME} --update-env || (pm2 delete ${APP_NAME} || true; pm2 start dist/server.js --name ${APP_NAME} -- --port 4001)
