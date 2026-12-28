@@ -108,6 +108,8 @@ pipeline {
                     string(credentialsId: 'admin_jwt_secret', variable: 'ADMIN_JWT_SECRET'),
                     string(credentialsId: 'admin_jwt_refresh_secret', variable: 'ADMIN_JWT_REFRESH_SECRET'),
                     string(credentialsId: 'admin_subdomain', variable: 'ADMIN_SUBDOMAIN'),
+                    string(credentialsId: 'bootstrap_admin_email', variable: 'BOOTSTRAP_ADMIN_EMAIL'),
+                    string(credentialsId: 'bootstrap_admin_password', variable: 'BOOTSTRAP_ADMIN_PASSWORD'),
                 ]) {
                     sshagent([env.SSH_KEY_ID, 'baoafrik-jenkins']) {
                         sh """
@@ -198,6 +200,10 @@ MTARGET_USERNAME="${MTARGET_USERNAME}"
 MTARGET_PASSWORD="${MTARGET_PASSWORD}"
 MTARGET_SENDER="${MTARGET_SENDER}"
 MTARGET_API_URL="${MTARGET_API_URL}"
+
+BOOTSTRAP_ADMIN_EMAIL="${BOOTSTRAP_ADMIN_EMAIL}"
+BOOTSTRAP_ADMIN_PASSWORD="${BOOTSTRAP_ADMIN_PASSWORD}"
+
 EOF
 
                             chmod 600 .env
