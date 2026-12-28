@@ -30,7 +30,7 @@ pipeline {
         stage('Clone backend Repository') {
             steps {
                 echo 'Cloning repository...'
-                sshagent([env.SSH_KEY_ID]) {
+                sshagent([env.SSH_KEY_ID, 'baoafrik-jenkins']) {
                     sh '''
                     ssh -A -o StrictHostKeyChecking=no ''' + SSH_HOST + ''' '
                         set -e
@@ -109,7 +109,7 @@ pipeline {
                     string(credentialsId: 'admin_jwt_refresh_secret', variable: 'ADMIN_JWT_REFRESH_SECRET'),
                     string(credentialsId: 'admin_subdomain', variable: 'ADMIN_SUBDOMAIN'),
                 ]) {
-                    sshagent([env.SSH_KEY_ID]) {
+                    sshagent([env.SSH_KEY_ID, 'baoafrik-jenkins']) {
                         sh """
                         ssh -A -o StrictHostKeyChecking=no ${SSH_HOST} '
                             set -e
@@ -212,7 +212,7 @@ EOF
             steps {
                 echo 'Deploying backend on server...'
 
-                sshagent([env.SSH_KEY_ID]) {
+                sshagent([env.SSH_KEY_ID, 'baoafrik-jenkins']) {
                     sh """
                     ssh -A -o StrictHostKeyChecking=no ${SSH_HOST} '
                         echo "Starting backend deployment..."
