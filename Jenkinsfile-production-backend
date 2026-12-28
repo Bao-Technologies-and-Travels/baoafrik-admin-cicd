@@ -221,6 +221,7 @@ EOF
                 sshagent([env.SSH_KEY_ID, 'baoafrik-jenkins']) {
                     sh """
                     ssh -A -o StrictHostKeyChecking=no ${SSH_HOST} '
+                        set -e
                         echo "Starting backend deployment..."
 
                         cd ${APP_DIR}

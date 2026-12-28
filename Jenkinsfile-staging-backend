@@ -210,6 +210,7 @@ EOF
                 sshagent([env.SSH_KEY_ID]) {
                     sh """
                     ssh -o StrictHostKeyChecking=no ${SSH_HOST} '
+                        set -e
                         echo "Starting backend deployment..."
 
                         cd ${APP_DIR}
