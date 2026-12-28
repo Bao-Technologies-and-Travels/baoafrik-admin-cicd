@@ -247,7 +247,7 @@ EOF
                             npx prisma7 generate
                         fi
 
-                        # Admin shares the main backend's database and schema. The main
+                        # Admin shares the main backend database and schema. The main
                         # backend owns every Prisma migration; never run migrate/sign/verify
                         # here: it would fight the main backend over the single Prisma 8 marker.
                         npm run build
